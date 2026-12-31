@@ -1,0 +1,6 @@
+#!name = IP 纯净度检测
+#!desc = 每天 09:00 检测出口 IP 属性与风险分并通知（ippure）
+#!category = 检测
+
+[Script]
+IP纯净度 = type=cron, cronexp=0 9 * * *, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/ippure.js
