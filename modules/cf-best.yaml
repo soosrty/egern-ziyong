@@ -40,4 +40,12 @@ scriptings:
       timeout: 120
       update_interval: 0
 
+  - generic:
+      name: cf-best-manual
+      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best.js
+      timeout: 120
+      update_interval: 0
+      env:
+        FORCE: "1"
+
 widgets: []
