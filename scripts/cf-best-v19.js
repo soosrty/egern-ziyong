@@ -8,7 +8,7 @@ export default async function (ctx) {
   const h = new Date().getHours();
   const inTime = isRange ? (h >= hours[0] && h <= hours[1]) : hours.includes(h);
   if (!env.FORCE && !inTime) { ctx.notify({ title: "CF优选", body: "不在运行时间段 " + env.RUN_HOUR + "，跳过" }); return; }
-  ctx.notify({ title: "CF优选", body: "开始测速…" });
+  ctx.notify({ title: "CF优选", body: "开始测速…（地区版）" });
   if (!token || !template) { ctx.notify({ title: "CF优选", body: "先在模块参数填 GITHUB_TOKEN 和 NODE_TEMPLATE" }); return; }
   // 拉候选 IP（综合+三网）
   const sources = [
