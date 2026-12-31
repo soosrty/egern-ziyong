@@ -18,7 +18,7 @@ env_schema:
 scriptings:
   - generic:
       name: ippure-widget
-      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/ippure-widget-v2.js
+      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/ippure-widget-v3.js
       timeout: 20
       update_interval: 0
 
