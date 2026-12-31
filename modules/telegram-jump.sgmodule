@@ -3,7 +3,7 @@
 #!author=soosrty
 #!version=2027-01-01
 #!arguments=客户端:tg
-#!arguments-desc=客户端: tg=官方, sg=Swiftgram, turrit=Turrit, nicegram=Nicegram, ime=iMe
+#!arguments-desc=客户端: tg=官方, sg=Swiftgram, turrit=Turrit, nicegram=Nicegram, ime=iMe, nagram=Nagram
 
 [Script]
 Telegram跳转 = type=http-request, pattern="^https?:\/\/(?:t\.me|telegram\.me|telegram\.dog)\/", script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/telegram-jump.js, argument=client={{{客户端}}}
