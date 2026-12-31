@@ -19,6 +19,10 @@ env_schema:
   COUNT:
     name: 节点数量
     default_value: "10"
+  REGION:
+    name: 地区筛选
+    description: 填国家代码如 HK SG JP US，留空不限；不够数用其他地区补
+    default_value: ""
   RUN_HOUR:
     name: 运行时间（几点，0-23）
     description: 每天这个点跑，如 8 就是早上8点
