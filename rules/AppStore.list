@@ -6,3 +6,8 @@
 # TOTAL: 2
 DOMAIN,apps.apple.com
 DOMAIN,itunes.apple.com
+DOMAIN-SUFFIX,apps.apple.com
+DOMAIN-SUFFIX,itunes.apple.com
+DOMAIN-SUFFIX,appstore.com
+DOMAIN,buy.itunes.apple.com
+DOMAIN-SUFFIX,mzstatic.com
