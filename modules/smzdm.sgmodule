@@ -1,0 +1,15 @@
+#!name=什么值得买去红包
+#!desc=去红包卡、横幅与开屏广告，只留正常内容
+#!category=【yisa】Sgmodule
+[Script]
+smzdm-home = type=http-response, pattern=^https://homepage-api\.smzdm\.com/v3/home, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+smzdm-haojia-list = type=http-response, pattern=^https://haojia-api\.smzdm\.com/home/list, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+smzdm-preload = type=http-response, pattern=^https://haojia-cdn\.smzdm\.com/preload/, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+smzdm-detail = type=http-response, pattern=^https://haojia-api\.smzdm\.com/detail/, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+smzdm-detail-related = type=http-response, pattern=^https://haojia\.m\.smzdm\.com/detail_modul/user_related_modul, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+smzdm-vip = type=http-response, pattern=^https://user-api\.smzdm\.com/vip, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+smzdm-loading = type=http-response, pattern=^https://app-api\.smzdm\.com/util/loading, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+什么值得买搜索页红包 = type=http-response, pattern=^https://s-api\.smzdm\.com/sou/filter/tags/hot_tags, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+什么值得买首页悬浮挂件 = type=http-response, pattern=^https://app-api\.smzdm\.com/util/update, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/smzdm-ad.js
+[MITM]
+hostname = %APPEND% homepage-api.smzdm.com, haojia-api.smzdm.com, haojia-cdn.smzdm.com, haojia.m.smzdm.com, user-api.smzdm.com, app-api.smzdm.com, s-api.smzdm.com
