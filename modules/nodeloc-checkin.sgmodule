@@ -1,0 +1,10 @@
+#!name = NodeLoc 每日签到
+#!desc = 打开 nodeloc.com 登录抓 Cookie，每天 00:05 自动签到（自写）
+#!category = 签到
+
+[Script]
+NodeLoc[Cookie] = type=http-request, pattern=^https://www\.nodeloc\.com/, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/nodeloc-checkin.js
+NodeLoc签到 = type=cron, cronexp=5 0 * * *, script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/nodeloc-checkin.js
+
+[MITM]
+hostname = %APPEND% www.nodeloc.com
