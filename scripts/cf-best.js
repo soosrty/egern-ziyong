@@ -47,7 +47,7 @@ export default async function (ctx) {
   if (region && pool.length < count) pool = pool.concat(results.filter(x => x.cc !== region));
   const best = pool.slice(0, count);
   if (!best.length) { ctx.notify({ title: "CF优选", body: "全部测速失败" }); return; }
-  const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", "CF优选" + (i + 1) + (b.cc ? " " + b.cc : "") + (b.city ? " " + b.city : "") + " " + b.ms + "ms")).join("\n");
+  const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", "CF优选" + (i + 1) + (b.cc ? " " + b.cc : "") + (b.city ? " " + b.city : ""))).join("\n");
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
   let url;
   if (gistId) {
@@ -58,5 +58,5 @@ export default async function (ctx) {
     const d = await r.json(); url = d.files && d.files["cf-nodes.txt"] && d.files["cf-nodes.txt"].raw_url;
     ctx.notify({ title: "CF优选 首次创建", body: "Gist ID: " + d.id + " 填回模块参数 GIST_ID；订阅地址: " + url });
   }
-  ctx.notify({ title: "CF优选完成", body: best.map(b => b.ip + " " + b.ms + "ms").join("\n") });
+  ctx.notify({ title: "CF优选完成", body: best.map(b => b.ip).join("\n") });
 }
