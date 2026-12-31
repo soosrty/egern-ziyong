@@ -62,9 +62,12 @@ export default async function (ctx) {
   // 查地区（ip-api 批量）
   const regions = (env.REGION || "").split(/[,，\s]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
   try {
-    const r = await ctx.http.post("http://ip-api.com/batch?fields=query,countryCode,country,city", { body: JSON.stringify(results.slice(0, 60).map(x => x.ip)), headers: { "Content-Type": "application/json" }, timeout: 10000, policy: "DIRECT" });
-    const list = await r.json();
-    const map = {}; for (const d of list) map[d.query] = d;
+    const map = {};
+    for (let i = 0; i < results.length; i += 100) {
+      const r = await ctx.http.post("http://ip-api.com/batch?fields=query,countryCode,country,city", { body: JSON.stringify(results.slice(i, i + 100).map(x => x.ip)), headers: { "Content-Type": "application/json" }, timeout: 10000, policy: "DIRECT" });
+      const list = await r.json();
+      for (const d of list) map[d.query] = d;
+    }
     for (const x of results) { const d = map[x.ip]; if (d) { x.cc = d.countryCode; x.country = d.country; x.city = d.city; } }
   } catch (e) {}
   let pool = regions.length ? results.filter(x => regions.includes(x.cc)) : results;
