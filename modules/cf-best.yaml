@@ -36,13 +36,13 @@ scriptings:
   - schedule:
       name: cf-best
       cron: "0 * * * *"
-      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best.js
+      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best-v2.js
       timeout: 120
       update_interval: 0
 
   - generic:
       name: cf-best-manual
-      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best.js
+      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best-v2.js
       timeout: 120
       update_interval: 0
       env:
