@@ -1,0 +1,48 @@
+// CF 优选：本地直连测速挑 10 个，拼节点推 Secret Gist
+export default async function (ctx) {
+  const env = ctx.env || {};
+  const token = env.GITHUB_TOKEN, gistId = env.GIST_ID, template = env.NODE_TEMPLATE;
+  const count = parseInt(env.COUNT || "10", 10);
+  if (!token || !template) { ctx.notify({ title: "CF优选", body: "先在模块参数填 GITHUB_TOKEN 和 NODE_TEMPLATE" }); return; }
+  // 拉候选 IP（综合+三网）
+  const sources = ["bestcf-ip.txt", "ctcc-ip.txt", "cucc-ip.txt", "cmcc-ip.txt"];
+  let ips = new Set();
+  for (const f of sources) {
+    try {
+      const r = await ctx.http.get("https://cdn.jsdelivr.net/gh/DustinWin/BestCF@main/" + f, { timeout: 10000, policy: "DIRECT" });
+      const text = await r.text();
+      for (const m of text.matchAll(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)) ips.add(m[0]);
+    } catch (e) {}
+  }
+  const candidates = [...ips].slice(0, 120);
+  if (!candidates.length) { ctx.notify({ title: "CF优选", body: "候选 IP 拉取失败" }); return; }
+  // 本地直连测速：请求 IP 的 /cdn-cgi/trace
+  async function test(ip) {
+    const t = Date.now();
+    try {
+      const r = await ctx.http.get("https://" + ip + "/cdn-cgi/trace", { timeout: 3000, policy: "DIRECT", insecureTls: true });
+      if (r.status >= 200 && r.status < 500) return { ip, ms: Date.now() - t };
+    } catch (e) {}
+    return null;
+  }
+  const results = [];
+  for (let i = 0; i < candidates.length; i += 20) {
+    const batch = await Promise.all(candidates.slice(i, i + 20).map(test));
+    results.push(...batch.filter(Boolean));
+  }
+  results.sort((a, b) => a.ms - b.ms);
+  const best = results.slice(0, count);
+  if (!best.length) { ctx.notify({ title: "CF优选", body: "全部测速失败" }); return; }
+  const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", "CF优选" + (i + 1) + "-" + b.ms + "ms")).join("\n");
+  const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+  let url;
+  if (gistId) {
+    const r = await ctx.http.patch("https://api.github.com/gists/" + gistId, { headers, body: { files: { "cf-nodes.txt": { content: nodes } } }, timeout: 15000, policy: "PROXY" });
+    const d = await r.json(); url = d.files && d.files["cf-nodes.txt"] && d.files["cf-nodes.txt"].raw_url;
+  } else {
+    const r = await ctx.http.post("https://api.github.com/gists", { headers, body: { description: "cf-nodes", public: false, files: { "cf-nodes.txt": { content: nodes } } }, timeout: 15000, policy: "PROXY" });
+    const d = await r.json(); url = d.files && d.files["cf-nodes.txt"] && d.files["cf-nodes.txt"].raw_url;
+    ctx.notify({ title: "CF优选 首次创建", body: "Gist ID: " + d.id + " 填回模块参数 GIST_ID；订阅地址: " + url });
+  }
+  ctx.notify({ title: "CF优选完成", body: best.map(b => b.ip + " " + b.ms + "ms").join("\n") });
+}
