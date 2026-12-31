@@ -70,7 +70,7 @@ export default async function (ctx) {
   let pool = regions.length ? results.filter(x => regions.includes(x.cc)) : results;
   
   const best = pool.slice(0, count);
-  if (!best.length) { ctx.notify({ title: "CF优选", body: "全部测速失败" }); return; }
+  if (!best.length) { ctx.notify({ title: "CF优选", body: "通了 " + results.length + " 个，地区 " + (regions.join(",") || "不限") + " 一个没匹配上" }); return; }
   const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", (b.cc ? b.cc.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) + " " + (b.country || b.cc) + (i + 1) : "CF" + (i + 1)))).join("\n");
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
   let url;
