@@ -5,11 +5,11 @@ export default async function (ctx) {
   const count = parseInt(env.COUNT || "10", 10);
   if (!token || !template) { ctx.notify({ title: "CF优选", body: "先在模块参数填 GITHUB_TOKEN 和 NODE_TEMPLATE" }); return; }
   // 拉候选 IP（综合+三网）
-  const sources = ["bestcf-ip.txt", "ctcc-ip.txt", "cucc-ip.txt", "cmcc-ip.txt"];
+  const sources = ["https://cdn.jsdelivr.net/gh/ymyuuu/IPDB@main/BestCF/bestcfv4.txt", "https://bestcf.tools12345.com/wetest/ipv4.txt", "https://bestcf.tools12345.com/cfyes/ipv4.txt"];
   let ips = new Set();
   for (const f of sources) {
     try {
-      const r = await ctx.http.get("https://cdn.jsdelivr.net/gh/DustinWin/BestCF@main/" + f, { timeout: 10000, policy: "DIRECT" });
+      const r = await ctx.http.get(f, { timeout: 10000, policy: "DIRECT" });
       const text = await r.text();
       for (const m of text.matchAll(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)) ips.add(m[0]);
     } catch (e) {}
