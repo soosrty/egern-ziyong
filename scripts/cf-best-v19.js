@@ -26,12 +26,13 @@ export default async function (ctx) {
     "https://bestcf.tools12345.com/ircf/ipv4.txt",
     "https://cf.junzhen.qzz.io/best_ips.txt"
   ];
-  let ips = new Set();
+  let ips = new Set(); const srcCc = {};
   for (const f of sources) {
     try {
       const r = await ctx.http.get(f, { timeout: 10000, policy: "DIRECT" });
       const text = await r.text();
       for (const m of text.matchAll(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)) ips.add(m[0]);
+      for (const m of text.matchAll(/((?:\d{1,3}\.){3}\d{1,3})(?::\d+)?#([A-Z]{2})\b/g)) srcCc[m[1]] = m[2];
     } catch (e) {}
   }
   const candidates = [...ips].slice(0, parseInt(env.CANDIDATES || "1000", 10));
@@ -68,7 +69,7 @@ export default async function (ctx) {
       const list = await r.json();
       for (const d of list) map[d.query] = d;
     }
-    for (const x of results) { const d = map[x.ip]; if (d) { x.cc = d.countryCode; x.country = d.country; x.city = d.city; } }
+    for (const x of results) { const d = map[x.ip]; if (d) { x.cc = d.countryCode; x.country = d.country; x.city = d.city; } if (!x.cc && srcCc[x.ip]) x.cc = srcCc[x.ip]; }
   } catch (e) {}
   let pool = regions.length ? results.filter(x => regions.includes(x.cc)) : results;
   
