@@ -1,20 +1,12 @@
 #!name=Telegram跳转完整版
-#!desc=t.me/telegram.me/telegram.dog 全部链接跳转 Telegram 官方客户端：公开用户名、Bot参数、消息链接、私有频道、邀请、贴纸、主题、代理、分享
+#!desc=t.me/telegram.me/telegram.dog 全部链接跳转，参数选客户端：tg官方/sg Swiftgram/turrit/nicegram/ime
 #!author=soosrty
 #!version=2027-01-01
+#!arguments=客户端:tg
+#!arguments-desc=客户端: tg=官方, sg=Swiftgram, turrit=Turrit, nicegram=Nicegram, ime=iMe
 
-[URL Rewrite]
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/c\/(\d+)\/(\d+)\/?$ tg://privatepost?channel=$1&post=$2 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/\+([A-Za-z0-9_-]+)\/?$ tg://join?invite=$1 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/joinchat\/([A-Za-z0-9_-]+)\/?$ tg://join?invite=$1 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/addstickers\/([A-Za-z0-9_]+)\/?$ tg://addstickers?set=$1 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/addtheme\/([A-Za-z0-9_]+)\/?$ tg://addtheme?slug=$1 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/proxy\?(.+)$ tg://proxy?$1 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/socks\?(.+)$ tg://socks?$1 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/share\/url\?(.+)$ tg://msg_url?$1 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/([A-Za-z][A-Za-z0-9_]{2,30}[A-Za-z0-9])\/(\d+)\/?$ tg://resolve?domain=$1&post=$2 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/([A-Za-z][A-Za-z0-9_]{2,30}[A-Za-z0-9])\/?\?(.+)$ tg://resolve?domain=$1&$2 302
-^(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/([A-Za-z][A-Za-z0-9_]{2,30}[A-Za-z0-9])\/?$ tg://resolve?domain=$1 302
+[Script]
+Telegram跳转 = type=http-request, pattern="^https?:\/\/(?:t\.me|telegram\.me|telegram\.dog)\/", script-path=https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/telegram-jump.js, argument=client={{{客户端}}}
 
 [MITM]
 hostname = %APPEND% t.me, telegram.me, telegram.dog
