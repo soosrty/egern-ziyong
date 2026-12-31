@@ -32,6 +32,8 @@ export default async function (ctx) {
     const batch = await Promise.all(candidates.slice(i, i + 20).map(test));
     results.push(...batch.filter(Boolean));
   }
+  const maxMs = parseInt(env.MAX_MS || "0", 10);
+  if (maxMs > 0) { const f = results.filter(x => x.ms <= maxMs); if (f.length) results.splice(0, results.length, ...f); }
   results.sort((a, b) => a.ms - b.ms);
   // 查地区（ip-api 批量）
   const region = (env.REGION || "").trim().toUpperCase();
