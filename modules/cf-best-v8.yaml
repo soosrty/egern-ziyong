@@ -1,0 +1,51 @@
+name: CF优选自动节点
+description: 本地直连测速 CF 优选 IP，挑最快 10 个拼节点推 Secret Gist，订阅拉取。
+author: soosrty
+icon: bolt.fill
+
+env_schema:
+  GITHUB_TOKEN:
+    name: GitHub Token
+    description: 需要 gist 权限的 token
+    default_value: ""
+  GIST_ID:
+    name: Gist ID
+    description: 首次运行留空自动创建，通知里会给 ID，填回来
+    default_value: ""
+  NODE_TEMPLATE:
+    name: 节点模板
+    description: 你的节点链接，server 处写 {IP}，名字处写 {NAME}，如 vless://uuid@{IP}:443?...#{NAME}
+    default_value: ""
+  COUNT:
+    name: 节点数量
+    default_value: "10"
+  MAX_MS:
+    name: 最大延迟 ms
+    description: 只留延迟不超过这个数的，0 不限
+    default_value: "0"
+  REGION:
+    name: 地区筛选
+    description: 填国家代码如 HK SG JP US，留空不限；不够数用其他地区补
+    default_value: ""
+  RUN_HOUR:
+    name: 运行时间（几点，0-23）
+    description: 每天这个点跑，如 8 就是早上8点
+    default_value: "8"
+
+scriptings:
+  - schedule:
+      name: cf-best
+      cron: "0 * * * *"
+      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best-v11.js
+      timeout: 120
+      update_interval: 0
+
+  - generic:
+      name: cf-best-manual
+      script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best-v11.js
+      timeout: 120
+      update_interval: 0
+      env:
+        FORCE: "1"
+
+widgets: []
