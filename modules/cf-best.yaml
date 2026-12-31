@@ -19,11 +19,15 @@ env_schema:
   COUNT:
     name: 节点数量
     default_value: "10"
+  RUN_HOUR:
+    name: 运行时间（几点，0-23）
+    description: 每天这个点跑，如 8 就是早上8点
+    default_value: "8"
 
 scriptings:
   - schedule:
       name: cf-best
-      cron: "0 8 * * *"
+      cron: "0 * * * *"
       script_url: https://cdn.jsdelivr.net/gh/soosrty/egern-ziyong@main/scripts/cf-best.js
       timeout: 120
       update_interval: 0
