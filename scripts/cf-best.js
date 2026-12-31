@@ -7,7 +7,8 @@ export default async function (ctx) {
   const isRange = String(env.RUN_HOUR || "").includes("-") && hours.length === 2;
   const h = new Date().getHours();
   const inTime = isRange ? (h >= hours[0] && h <= hours[1]) : hours.includes(h);
-  if (!env.FORCE && !inTime) return;
+  if (!env.FORCE && !inTime) { ctx.notify({ title: "CF优选", body: "不在运行时间段 " + env.RUN_HOUR + "，跳过" }); return; }
+  ctx.notify({ title: "CF优选", body: "开始测速…" });
   if (!token || !template) { ctx.notify({ title: "CF优选", body: "先在模块参数填 GITHUB_TOKEN 和 NODE_TEMPLATE" }); return; }
   // 拉候选 IP（综合+三网）
   const sources = ["https://cdn.jsdelivr.net/gh/ymyuuu/IPDB@main/BestCF/bestcfv4.txt", "https://bestcf.tools12345.com/wetest/ipv4.txt", "https://bestcf.tools12345.com/cfyes/ipv4.txt"];
