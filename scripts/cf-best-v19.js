@@ -64,7 +64,7 @@ export default async function (ctx) {
   try {
     const map = {};
     for (let i = 0; i < results.length; i += 100) {
-      const r = await ctx.http.post("http://ip-api.com/batch?fields=query,countryCode,country,city", { body: JSON.stringify(results.slice(i, i + 100).map(x => x.ip)), headers: { "Content-Type": "application/json" }, timeout: 10000, policy: "DIRECT" });
+      const r = await ctx.http.post("http://ip-api.com/batch?fields=query,countryCode,country,city", { body: JSON.stringify(results.slice(i, i + 100).map(x => x.ip)), headers: { "Content-Type": "application/json" }, timeout: 10000, policy: "PROXY" });
       const list = await r.json();
       for (const d of list) map[d.query] = d;
     }
