@@ -1,0 +1,6 @@
+# NAME: AppleUpdate
+# 屏蔽 iOS 系统更新（mesu/gdmf/appldnld）
+DOMAIN-SUFFIX,mesu.apple.com
+DOMAIN-SUFFIX,gdmf.apple.com
+DOMAIN-SUFFIX,appldnld.apple.com
+DOMAIN-SUFFIX,appldnld.apple.com.edgesuite.net
