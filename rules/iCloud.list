@@ -66,3 +66,7 @@ DOMAIN-SUFFIX,mylcloud.net
 DOMAIN-SUFFIX,www-cdn.icloud.com.akadns.net
 DOMAIN-SUFFIX,wwwicloud.com
 DOMAIN-KEYWORD,icloud.com.akadns.net
+
+# MetaCubeX geosite icloud 补充
+DOMAIN-SUFFIX,icloud.com.akadns.net
+DOMAIN-SUFFIX,icloud.com.edgekey.net
