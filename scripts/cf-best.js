@@ -20,20 +20,20 @@ export default async function (ctx) {
       for (const m of text.matchAll(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)) ips.add(m[0]);
     } catch (e) {}
   }
-  const candidates = [...ips].slice(0, 120);
+  const candidates = [...ips].slice(0, 300);
   if (!candidates.length) { ctx.notify({ title: "CF优选", body: "候选 IP 拉取失败" }); return; }
   // 本地直连测速：请求 IP 的 /cdn-cgi/trace
   async function test(ip) {
     const t = Date.now();
     try {
-      const r = await ctx.http.get("https://" + ip + "/cdn-cgi/trace", { timeout: 3000, policy: "DIRECT", insecureTls: true });
+      const r = await ctx.http.get("http://" + ip + "/cdn-cgi/trace", { timeout: 3000, policy: "DIRECT" });
       if (r.status >= 200 && r.status < 500) return { ip, ms: Date.now() - t };
     } catch (e) {}
     return null;
   }
   const results = [];
-  for (let i = 0; i < candidates.length; i += 20) {
-    const batch = await Promise.all(candidates.slice(i, i + 20).map(test));
+  for (let i = 0; i < candidates.length; i += 30) {
+    const batch = await Promise.all(candidates.slice(i, i + 30).map(test));
     results.push(...batch.filter(Boolean));
   }
   const maxMs = parseInt(env.MAX_MS || "0", 10);
@@ -51,7 +51,7 @@ export default async function (ctx) {
   if (region && pool.length < count) pool = pool.concat(results.filter(x => x.cc !== region));
   const best = pool.slice(0, count);
   if (!best.length) { ctx.notify({ title: "CF优选", body: "全部测速失败" }); return; }
-  const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", "CF优选" + (i + 1) + (b.cc ? " " + b.cc : "") + (b.city ? " " + b.city : ""))).join("\n");
+  const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", (b.cc ? b.cc.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) + " " + b.cc : "CF")))).join("\n");
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
   let url;
   if (gistId) {
