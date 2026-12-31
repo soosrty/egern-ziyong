@@ -33,9 +33,19 @@ export default async function (ctx) {
     results.push(...batch.filter(Boolean));
   }
   results.sort((a, b) => a.ms - b.ms);
-  const best = results.slice(0, count);
+  // 查地区（ip-api 批量）
+  const region = (env.REGION || "").trim().toUpperCase();
+  try {
+    const r = await ctx.http.post("http://ip-api.com/batch?fields=query,countryCode,country,city", { body: results.slice(0, 60).map(x => x.ip), timeout: 10000, policy: "DIRECT" });
+    const list = await r.json();
+    const map = {}; for (const d of list) map[d.query] = d;
+    for (const x of results) { const d = map[x.ip]; if (d) { x.cc = d.countryCode; x.country = d.country; x.city = d.city; } }
+  } catch (e) {}
+  let pool = region ? results.filter(x => x.cc === region) : results;
+  if (region && pool.length < count) pool = pool.concat(results.filter(x => x.cc !== region));
+  const best = pool.slice(0, count);
   if (!best.length) { ctx.notify({ title: "CF优选", body: "全部测速失败" }); return; }
-  const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", "CF优选" + (i + 1) + "-" + b.ms + "ms")).join("\n");
+  const nodes = best.map((b, i) => template.replaceAll("{IP}", b.ip).replaceAll("{NAME}", "CF优选" + (i + 1) + (b.cc ? " " + b.cc : "") + (b.city ? " " + b.city : "") + " " + b.ms + "ms")).join("\n");
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
   let url;
   if (gistId) {
