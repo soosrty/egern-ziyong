@@ -1,0 +1,12 @@
+# NAME: Bank
+# 银行/支付直连域名（自用归总）
+DOMAIN-SUFFIX,ccb.com
+DOMAIN-SUFFIX,abchina.com.cn
+DOMAIN-SUFFIX,psbc.com
+DOMAIN-SUFFIX,icbc.com.cn
+DOMAIN-SUFFIX,bankcomm.com
+DOMAIN-SUFFIX,boc.cn
+DOMAIN-SUFFIX,alipay.com
+DOMAIN-SUFFIX,wxpay.com
+DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,unionpay.com
