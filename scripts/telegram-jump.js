@@ -1,7 +1,7 @@
 // Telegram 跳转完整版：按模块参数选客户端
 const args = Object.fromEntries(($argument || "").split("&").map(s => s.split("=").map(decodeURIComponent)));
 const client = (args.client || "tg").toLowerCase();
-const schemes = { tg: "tg", official: "tg", swiftgram: "sg", sg: "sg", turrit: "turrit", nicegram: "nicegram", ime: "ime", telegraph: "telegraph" };
+const schemes = { tg: "tg", official: "tg", swiftgram: "sg", sg: "sg", turrit: "turrit", nicegram: "nicegram", ime: "ime", telegraph: "telegraph", nagram: "nagram" };
 const scheme = schemes[client] || "tg";
 const url = $request.url;
 const m = url.match(/^https?:\/\/(?:t\.me|telegram\.me|telegram\.dog)\/(.+)$/);
