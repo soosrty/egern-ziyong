@@ -10,3 +10,5 @@ DOMAIN,testflight.apple.com
 DOMAIN-KEYWORD,testflight
 DOMAIN-SUFFIX,testflight.apple.com
 DOMAIN-SUFFIX,beta.apple.com
+DOMAIN,gsa.apple.com
+DOMAIN,auth.itunes.apple.com
